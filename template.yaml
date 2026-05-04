@@ -54,6 +54,19 @@ Resources:
       Handler: StockBuyer::StockBuyer.Function::FunctionHandler
       Runtime: dotnetcore3.1
 
+  HealthFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./functions/HealthFunction/
+      Handler: HealthFunction::HealthFunction.Function::FunctionHandler
+      Runtime: dotnetcore3.1
+      Events:
+        HealthGet:
+          Type: Api
+          Properties:
+            Path: /health
+            Method: get
+
   TransactionTable:
     Type: AWS::Serverless::SimpleTable # More info about SimpleTable Resource: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-simpletable.html
     Properties:
